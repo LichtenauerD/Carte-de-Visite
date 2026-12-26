@@ -1,0 +1,8 @@
+{
+  "name": "dlichtenauer",
+  "main": "cloudflare/site.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/outils/videos/*", "/envoi"] },
+  "send_email": [{ "name": "EMAIL", "destination_address": "d@dlichtenauer.fr", "allowed_sender_addresses": ["formulaire@dlichtenauer.fr"] }],
+  "ratelimits": [{ "name": "LIMITE", "namespace_id": "2601", "simple": { "limit": 5, "period": 60 } }]
+}

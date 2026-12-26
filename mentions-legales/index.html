@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>
+/* CARTE IMPRIMÉE : le QR code et la puce ouvrent l'adresse GitHub. Ici seulement, on renvoie vers dlichtenauer.fr,
+   et uniquement si ce domaine répond et porte bien notre marque. Sinon la page s'affiche normalement. */
+(function(){
+  if(location.hostname!=='lichtenauerd.github.io')return;
+  var h=document.documentElement,fini=false;
+  function rester(){if(!fini){fini=true;h.classList.remove('renvoi')}}
+  h.classList.add('renvoi');setTimeout(rester,1500);
+  fetch('https://dlichtenauer.fr/carte.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(fini)return;
+    if(d&&d.site==='dorian-lichtenauer'){fini=true;location.replace('https://dlichtenauer.fr'+(location.pathname.replace(/^\/Carte-de-Visite/i,'')||'/')+location.search+location.hash);setTimeout(function(){h.classList.remove('renvoi')},4000)}
+    else rester();
+  }).catch(rester);
+})();
+</script>
+<style>html.renvoi{background:#0B1426}html.renvoi body{opacity:0}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mentions légales et données personnelles · Dorian Lichtenauer</title>
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#0B1426">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1426'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23C9A96A' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Montserrat';src:url(../fonts/montserrat.woff2) format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}html{background:#0B1426;color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;color:#F2EEE6;font:400 16px/1.65 'Montserrat',system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:28px 24px 64px}
+.retour{display:inline-block;padding:10px 0;color:#C9A96A;text-decoration:none;font-weight:600;font-size:15px}
+h1{margin:22px 0 0;font-size:clamp(26px,6vw,36px);line-height:1.2;font-weight:700}
+h2{margin:42px 0 0;color:#C9A96A;font-size:21px;font-weight:700}h3{margin:26px 0 0;font-size:16px;font-weight:700}
+p,ul{margin:8px 0 0}ul{padding-left:20px}li{margin:5px 0}a{color:#C9A96A;text-underline-offset:3px}.date{margin-top:44px;color:#A3ADBF;font-size:14px}
+:focus-visible{outline:2px solid #C9A96A;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<a class="retour" href="../">← Retour à l'accueil</a>
+<h1>Mentions légales et données personnelles</h1>
+
+<h2>Mentions légales</h2>
+<h3>Éditeur et directeur de la publication</h3>
+<p>Dorian Lichtenauer, particulier. Site personnel, sans activité commerciale.<br>Contact : <a href="mailto:d@dlichtenauer.fr">d@dlichtenauer.fr</a></p>
+<p>Son adresse et son numéro de téléphone ne sont pas publiés, comme la loi le permet pour un site édité à titre non professionnel (article 1-1 de la loi n° 2004-575 du 21 juin 2004).</p>
+<h3>Hébergeur</h3>
+<p>Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 650 319 8930.</p>
+<p>Une copie de secours est hébergée par GitHub, Inc., San Francisco, États-Unis (<a href="https://github.com/contact" rel="noopener">contact</a>).</p>
+<h3>Contenus</h3>
+<p>Textes, cartes et outils : Dorian Lichtenauer, sauf mention contraire. Les sources des données (OpenStreetMap, IGN, INSEE et autres) sont indiquées avec les travaux.</p>
+
+<h2>Données personnelles</h2>
+<h3>Quand vous visitez le site</h3>
+<p>Le site n'utilise ni cookies ni outil de mesure d'audience. Pour afficher les pages et protéger le site, l'hébergeur traite des données techniques comme votre adresse IP. Ce traitement repose sur l'intérêt légitime à faire fonctionner et à sécuriser le site. Je n'en garde aucune copie.</p>
+<p>Si vous arrivez par le QR code de ma carte de visite, vous passez d'abord par GitHub (États-Unis), qui enregistre lui aussi votre adresse IP pour des raisons de sécurité, puis vous êtes redirigé ici (<a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">sa politique de confidentialité</a>).</p>
+<h3>Quand vous laissez vos coordonnées</h3>
+<ul>
+<li><strong>Responsable :</strong> Dorian Lichtenauer, <a href="mailto:d@dlichtenauer.fr">d@dlichtenauer.fr</a>.</li>
+<li><strong>But :</strong> vous recontacter à votre demande, rien d'autre.</li>
+<li><strong>Données :</strong> nom et e-mail, nécessaires pour vous répondre ; téléphone et message, facultatifs.</li>
+<li><strong>Base légale :</strong> votre consentement, donné en envoyant le formulaire. Vous pouvez le retirer à tout moment.</li>
+<li><strong>Destinataire :</strong> Dorian Lichtenauer seul.</li>
+<li><strong>Prestataires :</strong> Cloudflare (États-Unis), l'hébergeur du site, me transmet le message par e-mail ; il arrive dans ma messagerie chez Infomaniak, en Suisse. Le site n'en garde aucune copie. Cloudflare conserve 31 jours une trace technique de l'envoi (date et état de livraison), sans vos coordonnées ni votre message. Votre adresse IP sert un court instant à limiter les envois abusifs.</li>
+<li><strong>Hors de l'Union européenne :</strong> la Suisse est reconnue par la Commission européenne comme offrant une protection suffisante. Pour les États-Unis, Cloudflare s'appuie sur le cadre de protection des données UE–États-Unis et sur des clauses contractuelles types (<a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noopener">ses engagements</a>).</li>
+<li><strong>Durée :</strong> vos données sont supprimées de ma messagerie au plus tard 12 mois après notre dernier échange.</li>
+</ul>
+<p>Vous pouvez aussi écrire directement à <a href="mailto:d@dlichtenauer.fr">d@dlichtenauer.fr</a>.</p>
+<h3>Vos droits</h3>
+<p>Vous pouvez consulter vos données, les faire corriger ou effacer, en limiter l'usage, les récupérer ou retirer votre consentement en écrivant à <a href="mailto:d@dlichtenauer.fr">d@dlichtenauer.fr</a>. Vous recevrez une réponse sous un mois. Si elle ne vous convient pas, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>.</p>
+<p class="date">Mis à jour le 26 décembre 2026.</p>
+</main>
+</body>
+</html>
